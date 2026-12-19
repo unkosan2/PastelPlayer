@@ -1,4 +1,7 @@
 # PastelWave 2.0（Rust コア＋ネイティブ Android）
+## スクリーンショット
+
+![プレイ画面](Screenshot_20261219-213236.png)
 
 旧版（Capacitor／WebView／React）を作り直したもの。音声処理はすべて Rust で、Kotlin は Android API との橋渡しだけを担当する。
 
