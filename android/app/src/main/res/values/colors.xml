@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pastel_bg">#8AB6F9</color>
+    <color name="pastel_panel">#DBE9FF</color>
+    <color name="pastel_accent">#7AA7EB</color>
+    <color name="pastel_dark">#6A97DB</color>
+    <color name="pastel_dark_60">#996A97DB</color>
+    <color name="pastel_dark_40">#666A97DB</color>
+    <color name="pastel_bar_50">#80B4D2FF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="white_60">#99FFFFFF</color>
+    <color name="white_30">#4DFFFFFF</color>
+    <color name="white_50">#80FFFFFF</color>
+    <color name="wave_area">#1A8AB6F9</color>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_music">曲が選ばれていません</string>
+    <string name="now_playing">再生中</string>
+    <string name="add_hint">＋ で曲を追加</string>
+    <string name="playlist_empty">プレイリストは空です</string>
+    <string name="add_songs">曲を追加</string>
+    <string name="play">再生</string>
+    <string name="pause">一時停止</string>
+    <string name="next">次の曲</string>
+    <string name="prev">前の曲</string>
+    <string name="delete">削除</string>
+    <string name="channel_playback">再生</string>
+    <string name="cannot_open">開けません: %1$s</string>
+    <string name="cannot_play">未対応の形式です: %1$s</string>
+    <string name="manage_playlists">プレイリスト</string>
+    <string name="new_playlist">新しいプレイリスト</string>
+    <string name="rename">名前を変更</string>
+    <string name="delete_playlist">プレイリストを削除</string>
+    <string name="delete_playlist_confirm">「%1$s」を削除しますか？曲のファイル自体は消えません。</string>
+    <string name="cannot_delete_last">最後のプレイリストは削除できません</string>
+    <string name="playlist_name_hint">プレイリスト名</string>
+    <string name="track_count">%1$d 曲</string>
+    <string name="more">その他の操作</string>
+    <string name="ok">OK</string>
+    <string name="cancel">キャンセル</string>
+</resources>

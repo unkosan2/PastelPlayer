@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">PastelWave</string>
+    <string name="app_title" translatable="false">Pastel Wave Player</string>
+    <string name="no_music">No Music Selected</string>
+    <string name="now_playing">Now Playing</string>
+    <string name="add_hint">Tap + to add audio files</string>
+    <string name="playlist" translatable="false">PLAYLIST</string>
+    <string name="playlist_empty">Playlist is empty</string>
+    <string name="add_songs">Add songs</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="next">Next</string>
+    <string name="prev">Previous</string>
+    <string name="back10" translatable="false">-10s</string>
+    <string name="fwd10" translatable="false">+10s</string>
+    <string name="delete">Delete</string>
+    <string name="channel_playback">Playback</string>
+    <string name="cannot_open">Cannot open: %1$s</string>
+    <string name="cannot_play">Unsupported format: %1$s</string>
+    <string name="manage_playlists">Playlists</string>
+    <string name="new_playlist">New playlist</string>
+    <string name="rename">Rename</string>
+    <string name="delete_playlist">Delete playlist</string>
+    <string name="delete_playlist_confirm">Delete "%1$s"? The audio files themselves are not deleted.</string>
+    <string name="cannot_delete_last">The last playlist cannot be deleted</string>
+    <string name="playlist_name_hint">Playlist name</string>
+    <string name="track_count">%1$d songs</string>
+    <string name="more">More options</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PastelWave" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/pastel_bg</item>
+        <item name="android:statusBarColor">@color/pastel_bg</item>
+        <item name="android:navigationBarColor">@color/pastel_bg</item>
+        <item name="android:colorAccent">@color/pastel_accent</item>
+        <item name="android:colorPrimary">@color/pastel_bg</item>
+        <item name="android:fontFamily">@font/nunito</item>
+    </style>
+
+    <style name="Theme.PastelWave.Dialog" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:colorAccent">@color/pastel_dark</item>
+        <item name="android:textColorPrimary">@color/pastel_dark</item>
+        <item name="android:textColorSecondary">@color/pastel_dark_60</item>
+        <item name="android:fontFamily">@font/nunito</item>
+    </style>
+</resources>

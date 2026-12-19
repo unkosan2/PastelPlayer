@@ -1,0 +1,19 @@
+# Rust
+rust/target/
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/jniLibs/
+android/.idea/
+*.iml
+
+# 署名鍵は絶対に公開しない
+*.jks
+*.keystore
+keystore.properties
+
+# OS
+.DS_Store
