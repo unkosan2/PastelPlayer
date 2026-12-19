@@ -693,8 +693,13 @@ class PlayerService : Service() {
                         if (wasActive) {
                             wasActive = false
                             idleSince = SystemClock.elapsedRealtime()
-                            // 一時停止・削除は即止め。終端（ENDED）は前曲の残りをそのまま鳴らし切る。
-                            if (st != Native.STATE_ENDED) track?.let { it.pause(); it.flush() }
+                            // 削除（EMPTY）だけ即止め。終端（ENDED）と、フェードアウト後の一時停止（PAUSED）は、
+                            // バッファに残った音（フェードの最後の約 0.2 秒）を鳴らし切る。
+                            // ここで flush すると、フェード途中の音量でプツッと切れる。
+                            // トラック自体は下の「1.5 秒無音なら pause」で止まる。
+                            if (st != Native.STATE_ENDED && st != Native.STATE_PAUSED) {
+                                track?.let { it.pause(); it.flush() }
+                            }
                             main.post { onBecameIdle() }
                         } else if (track?.playState == AudioTrack.PLAYSTATE_PLAYING &&
                             SystemClock.elapsedRealtime() - idleSince > 1500

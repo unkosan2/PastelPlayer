@@ -11,8 +11,8 @@ android {
         applicationId = "com.pastelwave.app"
         minSdk = 26          // AudioFocusRequest / AudioTrack float 出力 / フォントXML
         targetSdk = 35
-        versionCode = 5
-        versionName = "2.2.0"
+        versionCode = 6
+        versionName = "2.3.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 

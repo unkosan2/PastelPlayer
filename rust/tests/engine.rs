@@ -98,6 +98,56 @@ fn pause_fades_then_stops() {
     assert_eq!(e.render(&mut buf), 0);
 }
 
+/// 一時停止のフェードが滑らかであること：単調に下がり、1 サンプルあたりの段差が小さく、
+/// 始まりと終わりで急な傾きがない（raised cosine）。
+#[test]
+fn pause_fade_is_smooth() {
+    let e = Engine::new();
+    e.load(fixture("tone.wav"), Some("wav"), true).unwrap();
+    e.play();
+    render_secs(&e, 1.5);
+    e.pause();
+    let s = render_secs(&e, 1.0);
+    let n = s.len() / 2;
+    // 10 ms ごとのピークを包絡線とみなす
+    let win = 441;
+    let env: Vec<f32> = (0..n / win)
+        .map(|i| peak(&s[2 * i * win..2 * (i + 1) * win]))
+        .collect();
+    let top = env[0];
+    assert!(top > 0.08, "fade must start at full level, got {top}");
+    // 単調減少（1 窓ぶんの揺らぎは許す）
+    for w in env.windows(2) {
+        assert!(w[1] <= w[0] + 0.004, "not monotonic: {} -> {}", w[0], w[1]);
+    }
+    // 始まりはゆっくり（最初の 50 ms で 10% 以上は落ちない）
+    assert!(env[4] > top * 0.9, "starts too abruptly: {} vs {top}", env[4]);
+    // 中間（0.25 秒時点）はおよそ半分
+    let mid = env[25];
+    assert!((0.35..0.65).contains(&(mid / top)), "mid ratio {}", mid / top);
+    // 終わりはゆっくりゼロへ（最後の 50 ms でも top の 10% 未満）
+    let last = env[env.len() - 1];
+    assert!(last < top * 0.02 || env.len() < 50, "tail {last}");
+    assert!(env[44] < top * 0.1, "end not near zero: {}", env[44]);
+    assert_eq!(e.state(), STATE_PAUSED);
+}
+
+/// フェードアウト途中で再開しても、音量が飛ばない（段差が出ない）。
+#[test]
+fn resume_mid_fade_is_continuous() {
+    let e = Engine::new();
+    e.load(fixture("tone.wav"), Some("wav"), true).unwrap();
+    e.play();
+    render_secs(&e, 1.5);
+    e.pause();
+    let before = render_secs(&e, 0.25);
+    e.play();
+    let after = render_secs(&e, 0.25);
+    let b = peak(&before[before.len() - 2 * 441..]);
+    let a = peak(&after[..2 * 441]);
+    assert!((a - b).abs() < 0.02, "level jumped: {b} -> {a}");
+}
+
 /// 旧版のバグ：一時停止直後（0.5 秒以内）に再生すると、遅れて pause() が走り止まっていた。
 #[test]
 fn resume_during_fade_out_keeps_playing() {

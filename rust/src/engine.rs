@@ -29,6 +29,20 @@ pub const STATE_ENDED: u8 = 4;
 const FADE_IN_SECS: f32 = 0.8;
 const FADE_OUT_SECS: f32 = 0.5;
 
+/// フェードの形（raised cosine）。`level` は 0..1 に直線で進み、実際の音量はこの曲線で決める。
+/// 始まりと終わりの傾きが 0 なので、フェードの入口と出口で「カクッ」とならない。
+/// 再生再開時も同じ `level` から曲線を逆向きに戻るので、途中でも音量は連続する。
+#[inline]
+fn fade_curve(level: f32) -> f32 {
+    if level >= 1.0 {
+        1.0
+    } else if level <= 0.0 {
+        0.0
+    } else {
+        0.5 - 0.5 * (std::f32::consts::PI * level).cos()
+    }
+}
+
 struct Source {
     format: Box<dyn FormatReader>,
     decoder: Box<dyn Decoder>,
@@ -420,7 +434,7 @@ impl Engine {
                     inner.gain = inner.gain_target;
                 }
             }
-            let g = inner.gain; // 旧版と同じ線形ランプ
+            let g = fade_curve(inner.gain);
             out[2 * n] = l * g;
             out[2 * n + 1] = r * g;
             n += 1;
